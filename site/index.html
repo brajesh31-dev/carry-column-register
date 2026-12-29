@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carry Column Register — exact positional addition</title>
+<meta name="description" content="Explore exact digit addition and carry propagation in radices 2–16.">
+<link rel="canonical" href="https://brajesh31-dev.github.io/carry-column-register/">
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./art/register.svg"></head>
+<body><a class="skip" href="#bench">Skip to addition bench</a>
+<header><span>CARRY COLUMN / REGISTER</span><span>POSITIONAL STUDIES · PLATE 16</span></header>
+<main><section class="intro"><div><p class="label">ADD THE COLUMN / PASS THE CARRY</p>
+<h1>Move left.<br>Keep the sum.</h1>
+<p>Explore the arithmetic of positional bases from 2 to 16. Every digit column records the operands, incoming carry, total, result digit and outgoing carry. The final carry is always retained.</p></div>
+<img src="./art/register.svg" alt="Original mechanical digit register illustration" width="180" height="120"></section>
+<div class="bench" id="bench"><section class="plate"><p class="label">APPLIED / DIGIT COLUMNS</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable digit columns">
+<table><caption>Most significant column on the left; calculation proceeds right to left.</caption>
+<thead id="heading"></thead><tbody id="rows"></tbody></table></div>
+<p id="applied-receipt" class="receipt"></p><p id="decimal-receipt"></p>
+<p class="label">DRAFT / UNAPPLIED COLUMNS</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable draft digit columns">
+<table><caption>Draft trace, not the applied register.</caption><thead id="draft-heading"></thead><tbody id="draft-rows"></tbody></table></div>
+<p id="draft-receipt" class="receipt draft"></p></section>
+<aside><p class="label">ADDITION CONTROL / DRAFT</p>
+<label for="base">Radix (2–16)</label><select id="base"></select>
+<label for="a">Operand A</label><input id="a" type="text" maxlength="4" autocomplete="off" value="987">
+<label for="b">Operand B</label><input id="b" type="text" maxlength="4" autocomplete="off" value="76">
+<p id="alphabet"></p><p>Use one to four uppercase digits, no leading zero except zero. Changing base keeps the raw digit strings and may invalidate the draft; it does not convert them.</p>
+<div class="actions"><button id="apply">Apply</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<p id="status" role="status"></p><p>History: <span id="history">0</span></p>
+<h2>Study operands</h2><div class="presets" id="presets"></div>
+<p>Decimal equivalents are mathematical values only. No machine word size, truncation, signed integers, coding or device operation is modeled.</p>
+</aside></div>
+<section class="notes"><h2>Read the columns</h2><p>Reference: <a href="https://courses.grainger.illinois.edu/cs340/sp2024/text/binary.html">University of Illinois positional number addition lesson</a>. A total t in radix b yields result digit t mod b and carry floor(t/b). Missing operand positions are zero. The leftmost extra column exists whenever a carry remains.</p></section>
+</main><footer>Independent arithmetic education · exact bounded sums · no stored data</footer><script type="module" src="./app.mjs"></script></body></html>
