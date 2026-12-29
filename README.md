@@ -1,6 +1,6 @@
 # Carry Column Register
 
-An independent mathematical study of positional addition in bases2–16. Reveal every carry as it moves from the least significant digit toward the most significant digit, retaining the final carry rather than truncating the result.
+An independent mathematical study of positional addition in bases 2–16. Reveal every carry as it moves from the least significant digit toward the most significant digit, retaining the final carry rather than truncating the result.
 
 ![Original mechanical digit register illustration](site/art/register.svg)
 
@@ -36,9 +36,16 @@ flowchart TD
 ```
 
 ## Run and verify
-Serve static site directory over HTTP; runtime has no dependencies. Node24 npm test covers all two-digit-or-shorter operand pairs in all15 radices (243847 cases), four-digit extremes, unequal lengths, retained carries, invalid syntax and transaction state. Hosted browser checks actual digit rows and place columns, retained carry, base change invalidation, draft isolation, Apply/Undo, keyboard/touch, narrow viewports and custom404. These are intended gates until actual hosted success is recorded.
+Serve static site directory over HTTP; runtime has no dependencies. Node24 npm test covers all two-digit-or-shorter operand pairs in all 15 radices (243847 cases), four-digit extremes, unequal lengths, retained carries, invalid syntax and transaction state. Hosted browser checks actual digit rows and place columns, retained carry, base change invalidation, draft isolation, Apply/Undo, keyboard/touch, narrow viewports and custom404. Actual hosted and independent public verification is recorded below.
 
 ## Scope and sources
 University of Illinois [positional number addition lesson](https://courses.grainger.illinois.edu/cs340/sp2024/text/binary.html) supplies general arithmetic context only; no copied exercises, diagrams or prose. Original specimen inputs and register illustration are independently authored. NASA Space Apps Create Your Own Challenge is broad independent educational inspiration, not official entry or affiliation. No device operation, programming/security testing, real measurements, private data, uploads, storage, external runtime or audio.
 
 See [security](SECURITY.md), [contributing](CONTRIBUTING.md), [support](SUPPORT.md) and [notice](NOTICE.md). Public source availability does not grant a distribution license.
+
+## Verified results · 29 December 2026
+
+- [Pages run 52504660897](https://github.com/brajesh31-dev/carry-column-register/actions/runs/52504660897): all three Node suites passed, including independent BigInt on all 243,847 ordered operand pairs; real Chromium browser matrix, artifact upload and deployment succeeded. Separate verification of the exact published model checked 1,947,666 assertions across the same exhaustive bounded pairs, 608,055 actual carry columns and 15 four-digit maximum sums, with independent native integer representation, carry conservation and weighted reconstruction.
+- [CodeQL run 52504660853](https://github.com/brajesh31-dev/carry-column-register/actions/runs/52504660853): JavaScript/TypeScript and Actions successfully uploaded; actual scan logs report 4/4 JavaScript, 2/2 Actions and 1/1 HTML files; Actions invocation separately reports 2/2.
+- Independent [live register](https://brajesh31-dev.github.io/carry-column-register/): default 987+76=1063, six real rows and four digits, carry-in 1,1,1,0 and carry-out 0,1,1,1. Draft binary 1111+1=10000 preserved applied decimal until Apply, then five visible columns and retained extra carry. Hex FFFF+FFFF=1FFFE (65535+65535=131070) five columns, result 1,F,F,F,E, exact total cells 1,31,31,31,30. Changing base to 2 retained raw hex and disabled Apply; Undo restored binary; base12 AB+1=B0 decimal131+1=132; zero base8 valid, digit8 invalid and blocked; Reset restored decimal. Observed desktop width did not exceed viewport.
+- Repository main only, zero open PRs/issues. Actual Malware, Dependabot, Code scanning and Secret scanning lists displayed zero open findings at inspection. Time-bounded evidence, not a guarantee of perfect security. No distribution license or registry claim.
