@@ -1,0 +1,16 @@
+name: Column arithmetic or layout discrepancy
+description: Report reproducible bounded addition behavior
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: operands
+    attributes:
+      label: Mathematical radix, operand strings, draft or applied state
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Expected and observed digits/carry, browser and viewport
+    validations:
+      required: true
