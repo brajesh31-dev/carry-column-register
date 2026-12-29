@@ -1,0 +1,3 @@
+# Accessibility
+
+Native base select, text fields and buttons support keyboard or touch. Visible allowed-digit alphabet and input limits, explicit invalid status and independent draft/applied receipts. The actual digit traces are semantic tables with row and column headers and captions; carry cells contain numeric labels independent of color. A keyboard-focusable local scroll region prevents wide traces spilling beyond the viewport. No animation, audio, remote fonts, private data or copied assets. Browser tests exercise representative viewports and motion preferences, not formal accessibility certification.
